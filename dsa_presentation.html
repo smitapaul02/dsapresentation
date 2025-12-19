@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Presentation - Data Structures & Algorithms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* 3D Floating Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            border-radius: 50%;
+            animation: float3D 15s infinite ease-in-out;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 2.5s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 4.5s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1.5s; }
+        .particle:nth-child(10) { left: 95%; animation-delay: 3.5s; }
+
+        @keyframes float3D {
+            0%, 100% {
+                transform: translateY(100vh) translateZ(0) rotateX(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateZ(200px) rotateX(720deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* 3D Cubes Animation */
+        .cubes-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            perspective: 800px;
+        }
+
+        .cube {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            transform-style: preserve-3d;
+            animation: rotateCube 20s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(167, 139, 250, 0.2));
+            border: 2px solid rgba(96, 165, 250, 0.4);
+            border-radius: 8px;
+        }
+
+        .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(30px); }
+        .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(30px); }
+        .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(30px); }
+        .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(30px); }
+        .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(30px); }
+        .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(30px); }
+
+        .cube:nth-child(1) { top: 10%; left: 5%; animation-duration: 25s; }
+        .cube:nth-child(2) { top: 60%; left: 85%; animation-duration: 20s; animation-delay: -5s; }
+        .cube:nth-child(3) { top: 80%; left: 15%; animation-duration: 30s; animation-delay: -10s; }
+        .cube:nth-child(4) { top: 20%; left: 90%; animation-duration: 22s; animation-delay: -3s; }
+
+        @keyframes rotateCube {
+            0% { transform: rotateX(0deg) rotateY(0deg) translateY(0px); }
+            50% { transform: rotateX(180deg) rotateY(180deg) translateY(-30px); }
+            100% { transform: rotateX(360deg) rotateY(360deg) translateY(0px); }
+        }
+
+        /* 3D DNA Helix */
+        .dna-container {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: 400px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dna-strand {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotateDNA 10s infinite linear;
+        }
+
+        .dna-node {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dna-node.left {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.6);
+            animation: pulseNode 2s infinite;
+        }
+
+        .dna-node.right {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.6);
+            animation: pulseNode 2s infinite 1s;
+        }
+
+        @keyframes rotateDNA {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes pulseNode {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.3); }
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(51, 65, 85, 0.95) 100%);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 100px rgba(96, 165, 250, 0.1);
+            animation: slideIn3D 0.8s ease-out;
+            position: relative;
+            overflow-y: auto;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideIn3D {
+            from {
+                opacity: 0;
+                transform: translateZ(-200px) rotateY(-15deg) translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateZ(0) rotateY(0deg) translateX(0);
+            }
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            animation: glow3D 3s infinite alternate;
+            text-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+        }
+
+        @keyframes glow3D {
+            0% { filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5)); }
+            100% { filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.8)); }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #60a5fa;
+            font-weight: 800;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            font-size: 1.15rem;
+            padding: 15px 20px;
+            margin: 12px 0;
+            background: rgba(96, 165, 250, 0.1);
+            border-left: 4px solid #60a5fa;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        ul li:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateX(15px) translateZ(20px) rotateY(-3deg);
+            box-shadow: -10px 10px 30px rgba(96, 165, 250, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-5px) rotateX(10deg) scale(1.05);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5), 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: #60a5fa;
+            box-shadow: 0 20px 50px rgba(96, 165, 250, 0.3), 0 0 30px rgba(167, 139, 250, 0.2);
+            transform: translateY(-15px) rotateX(5deg) rotateY(-5deg) scale(1.05);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(167, 139, 250, 0.1));
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce3D 2s infinite, spin3D 8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce3D {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(180deg); }
+        }
+
+        @keyframes spin3D {
+            0% { transform: perspective(500px) rotateY(0deg); }
+            100% { transform: perspective(500px) rotateY(360deg); }
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        /* 3D Rotating Data Structure Visualization */
+        .ds-visual {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            transform-style: preserve-3d;
+            animation: rotateDS 15s infinite linear;
+        }
+
+        @keyframes rotateDS {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .ds-node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.6);
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #fbbf24;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table th {
+            background: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+            font-weight: 700;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 0.3s;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- 3D Rotating Cubes -->
+    <div class="cubes-container">
+        <div class="cube">
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+        </div>
+        <div class="cube">
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+        </div>
+        <div class="cube">
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+        </div>
+        <div class="cube">
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+            <div class="cube-face"></div>
+        </div>
+    </div>
+
+    <!-- 3D DNA Helix Animation -->
+    <div class="dna-container">
+        <div class="dna-strand">
+            <div class="dna-node left" style="top: 0%;"></div>
+            <div class="dna-node right" style="top: 10%;"></div>
+            <div class="dna-node left" style="top: 20%;"></div>
+            <div class="dna-node right" style="top: 30%;"></div>
+            <div class="dna-node left" style="top: 40%;"></div>
+            <div class="dna-node right" style="top: 50%;"></div>
+            <div class="dna-node left" style="top: 60%;"></div>
+            <div class="dna-node right" style="top: 70%;"></div>
+            <div class="dna-node left" style="top: 80%;"></div>
+            <div class="dna-node right" style="top: 90%;"></div>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active center">
+            <div class="icon">💻</div>
+            <h1>Data Structures & Algorithms</h1>
+            <p class="subtitle">Understanding the Foundation of Computer Science</p>
+            <p style="margin-top: 60px; font-size: 1.3rem;">A Comprehensive Guide to DSA Basics and Types</p>
+            <p style="color: #94a3b8; margin-top: 20px;">Press Next to begin →</p>
+            <div class="slide-number">Slide 1 of 9</div>
+        </div>
+
+        <!-- Slide 2: What is DSA -->
+        <div class="slide">
+            <h2>What is DSA? 🤔</h2>
+            <p><span class="highlight">Data Structures and Algorithms</span> (DSA) form the backbone of computer science and programming.</p>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📦 Data Structures</h3>
+                    <p>Ways to organize and store data efficiently for easy access and modification.</p>
+                </div>
+                <div class="card">
+                    <h3>⚙️ Algorithms</h3>
+                    <p>Step-by-step procedures to solve problems and perform operations on data.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px;"><strong>Why Learn DSA?</strong></p>
+            <ul>
+                <li>🚀 Write efficient and optimized code</li>
+                <li>🧠 Develop problem-solving skills</li>
+                <li>💼 Excel in technical interviews</li>
+                <li>⚡ Build scalable applications</li>
+            </ul>
+            <div class="slide-number">Slide 2 of 9</div>
+        </div>
+
+        <!-- Slide 3: Linear Data Structures -->
+        <div class="slide">
+            <h2>Linear Data Structures 📊</h2>
+            <p>Data elements arranged in a <span class="highlight">sequential manner</span>, where each element is connected to its previous and next element.</p>
+
+            <h3>1. Arrays</h3>
+            <p>Fixed-size collection of elements stored in contiguous memory locations.</p>
+            <ul>
+                <li><strong>Access Time:</strong> O(1) - Direct indexing</li>
+                <li><strong>Use Cases:</strong> Fixed-size collections, random access needed</li>
+                <li><strong>Example:</strong> <code>int arr[5] = {1, 2, 3, 4, 5}</code></li>
+            </ul>
+
+            <h3>2. Linked Lists</h3>
+            <p>Dynamic collection where elements (nodes) are connected via pointers.</p>
+            <ul>
+                <li><strong>Types:</strong> Singly, Doubly, Circular</li>
+                <li><strong>Advantage:</strong> Dynamic size, efficient insertions/deletions</li>
+                <li><strong>Use Cases:</strong> Dynamic memory allocation, implementing stacks/queues</li>
+            </ul>
+            <div class="slide-number">Slide 3 of 9</div>
+        </div>
+
+        <!-- Slide 4: Stack and Queue -->
+        <div class="slide">
+            <h2>Stack & Queue 📚</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Stack (LIFO)</h3>
+                    <div class="icon" style="font-size: 3rem;">📚</div>
+                    <p><strong>Last In, First Out</strong></p>
+                    <ul>
+                        <li><strong>Operations:</strong> Push, Pop, Peek</li>
+                        <li><strong>Time:</strong> O(1) for all operations</li>
+                        <li><strong>Use Cases:</strong></li>
+                    </ul>
+                    <p style="font-size: 0.95rem;">• Function call management<br>
+                       • Undo mechanisms<br>
+                       • Expression evaluation<br>
+                       • Browser history</p>
+                </div>
+
+                <div class="card">
+                    <h3>Queue (FIFO)</h3>
+                    <div class="icon" style="font-size: 3rem;">🎫</div>
+                    <p><strong>First In, First Out</strong></p>
+                    <ul>
+                        <li><strong>Operations:</strong> Enqueue, Dequeue</li>
+                        <li><strong>Time:</strong> O(1) for all operations</li>
+                        <li><strong>Use Cases:</strong></li>
+                    </ul>
+                    <p style="font-size: 0.95rem;">• Task scheduling<br>
+                       • Breadth-First Search<br>
+                       • Print queue<br>
+                       • Message queues</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 4 of 9</div>
+        </div>
+
+        <!-- Slide 5: Non-Linear Data Structures -->
+        <div class="slide">
+            <h2>Non-Linear Data Structures 🌳</h2>
+            <p>Data elements arranged in a <span class="highlight">hierarchical manner</span>, where elements can have multiple connections.</p>
+
+            <h3>1. Trees</h3>
+            <p>Hierarchical structure with a root node and child nodes forming parent-child relationships.</p>
+            <ul>
+                <li><strong>Binary Tree:</strong> Each node has at most 2 children</li>
+                <li><strong>Binary Search Tree (BST):</strong> Left < Root < Right property</li>
+                <li><strong>AVL Tree:</strong> Self-balancing BST</li>
+                <li><strong>B-Tree:</strong> Used in databases and file systems</li>
+            </ul>
+
+            <h3>Applications:</h3>
+            <ul>
+                <li>🗂️ File system organization</li>
+                <li>🔍 Efficient searching and sorting</li>
+                <li>🌐 DOM representation in browsers</li>
+                <li>📊 Decision-making processes</li>
+            </ul>
+            <div class="slide-number">Slide 5 of 9</div>
+        </div>
+
+        <!-- Slide 6: Algorithm Types -->
+        <div class="slide">
+            <h2>Types of Algorithms ⚙️</h2>
+            
+            <h3>1. Sorting Algorithms</h3>
+            <ul>
+                <li><strong>Bubble Sort:</strong> O(n²) - Simple but inefficient</li>
+                <li><strong>Quick Sort:</strong> O(n log n) - Divide and conquer</li>
+                <li><strong>Merge Sort:</strong> O(n log n) - Stable sorting</li>
+                <li><strong>Heap Sort:</strong> O(n log n) - In-place sorting</li>
+            </ul>
+
+            <h3>2. Searching Algorithms</h3>
+            <ul>
+                <li><strong>Linear Search:</strong> O(n) - Sequential checking</li>
+                <li><strong>Binary Search:</strong> O(log n) - Requires sorted array</li>
+                <li><strong>Depth-First Search (DFS):</strong> Graph traversal</li>
+                <li><strong>Breadth-First Search (BFS):</strong> Level-by-level traversal</li>
+            </ul>
+
+            <h3>3. Greedy Algorithms</h3>
+            <p>Makes locally optimal choice at each step. Examples: Dijkstra's, Huffman Coding, Fractional Knapsack</p>
+            <div class="slide-number">Slide 6 of 9</div>
+        </div>
+
+        <!-- Slide 7: Algorithm Paradigms -->
+        <div class="slide">
+            <h2>Algorithm Design Paradigms 🧩</h2>
+
+            <div class="card">
+                <h3>🔀 Divide and Conquer</h3>
+                <p>Break problem into smaller subproblems, solve recursively, combine solutions.</p>
+                <p style="font-size: 0.95rem;"><strong>Examples:</strong> Merge Sort, Quick Sort, Binary Search</p>
+            </div>
+
+            <div class="card">
+                <h3>💡 Dynamic Programming</h3>
+                <p>Store results of subproblems to avoid redundant calculations.</p>
+                <p style="font-size: 0.95rem;"><strong>Examples:</strong> Fibonacci, Knapsack Problem, Longest Common Subsequence</p>
+            </div>
+
+            <div class="card">
+                <h3>🔙 Backtracking</h3>
+                <p>Try all possible solutions, backtrack when solution is invalid.</p>
+                <p style="font-size: 0.95rem;"><strong>Examples:</strong> N-Queens, Sudoku Solver, Maze solving</p>
+            </div>
+
+            <div class="card">
+                <h3>🌿 Branch and Bound</h3>
+                <p>Systematically explore solution space using bounding functions.</p>
+                <p style="font-size: 0.95rem;"><strong>Examples:</strong> Traveling Salesman, 0/1 Knapsack</p>
+            </div>
+            <div class="slide-number">Slide 7 of 9</div>
+        </div>
+
+        <!-- Slide 8: Time Complexity -->
+        <div class="slide">
+            <h2>Time Complexity 📈</h2>
+            <p>Measure of how algorithm's runtime grows with input size.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Notation</th>
+                        <th>Name</th>
+                        <th>Example</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>O(1)</code></td>
+                        <td>Constant</td>
+                        <td>Array access, Hash table lookup</td>
+                        <td>⚡ Excellent</td>
+                    </tr>
+                    <tr>
+                        <td><code>O(log n)</code></td>
+                        <td>Logarithmic</td>
+                        <td>Binary search</td>
+                        <td>✅ Very Good</td>
+                    </tr>
+                    <tr>
+                        <td><code>O(n)</code></td>
+                        <td>Linear</td>
+                        <td>Linear search</td>
+                        <td>👍 Good</td>
+                    </tr>
+                    <tr>
+                        <td><code>O(n log n)</code></td>
+                        <td>Linearithmic</td>
+                        <td>Merge sort, Quick sort</td>
+                        <td>👌 Fair</td>
+                    </tr>
+                    <tr>
+                        <td><code>O(n²)</code></td>
+                        <td>Quadratic</td>
+                        <td>Bubble sort, Selection sort</td>
+                        <td>⚠️ Poor</td>
+                    </tr>
+                    <tr>
+                        <td><code>O(2ⁿ)</code></td>
+                        <td>Exponential</td>
+                        <td>Recursive Fibonacci</td>
+                        <td>❌ Very Poor</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-number">Slide 8 of 9</div>
+        </div>
+
+        <!-- Slide 9: Conclusion -->
+        <div class="slide center">
+            <h2>Key Takeaways 🎯</h2>
+            
+            <ul style="text-align: left; max-width: 800px; margin: 30px auto;">
+                <li>✅ DSA is fundamental to computer science and programming</li>
+                <li>✅ Choose the right data structure for your problem</li>
+                <li>✅ Understand time and space complexity</li>
+                <li>✅ Practice regularly to master DSA concepts</li>
+                <li>✅ Apply DSA knowledge to real-world problems</li>
+            </ul>
+
+            <div class="icon" style="margin-top: 50px;">🚀</div>
+            <h1 style="font-size: 2.5rem; margin-top: 20px;">Thank You!</h1>
+            <p class="subtitle">Keep Learning, Keep Growing</p>
+            
+            <p style="margin-top: 40px; font-size: 1rem; color: #94a3b8;">
+                "The only way to learn a new programming language is by writing programs in it." - Dennis Ritchie
+            </p>
+            <div class="slide-number">Slide 9 of 9</div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="downloadBtn" onclick="downloadPDF()">📥 Download PDF</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <!-- Include html2pdf library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+            // Update progress bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // PDF Download function
+        async function downloadPDF() {
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.textContent = '⏳ Generating PDF...';
+            downloadBtn.disabled = true;
+
+            // Hide navigation and animations for PDF
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.particles').style.display = 'none';
+            document.querySelector('.cubes-container').style.display = 'none';
+            document.querySelector('.dna-container').style.display = 'none';
+            document.querySelector('.progress-bar').style.display = 'none';
+
+            // Show all slides for PDF
+            const originalStyles = [];
+            slides.forEach((slide, index) => {
+                originalStyles[index] = {
+                    display: slide.style.display,
+                    pageBreak: slide.style.pageBreakAfter
+                };
+                slide.style.display = 'flex';
+                slide.style.pageBreakAfter = 'always';
+                slide.style.marginBottom = '20px';
+                slide.style.height = 'auto';
+                slide.style.minHeight = '700px';
+            });
+
+            // Create a container for PDF
+            const pdfContainer = document.createElement('div');
+            pdfContainer.style.background = '#0f172a';
+            pdfContainer.style.padding = '20px';
+            
+            slides.forEach(slide => {
+                const clonedSlide = slide.cloneNode(true);
+                clonedSlide.style.display = 'flex';
+                clonedSlide.style.marginBottom = '30px';
+                pdfContainer.appendChild(clonedSlide);
+            });
+
+            document.body.appendChild(pdfContainer);
+
+            const options = {
+                margin: 10,
+                filename: 'DSA_Presentation.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#0f172a'
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'landscape' 
+                },
+                pagebreak: { mode: 'avoid-all', before: '.slide' }
+            };
+
+            try {
+                await html2pdf().set(options).from(pdfContainer).save();
+            } catch (error) {
+                console.error('PDF generation failed:', error);
+                alert('PDF generation failed. Please try using Print to PDF instead (Ctrl/Cmd + P)');
+            }
+
+            // Cleanup
+            document.body.removeChild(pdfContainer);
+
+            // Restore original styles
+            slides.forEach((slide, index) => {
+                slide.style.display = '';
+                slide.style.pageBreakAfter = '';
+                slide.style.marginBottom = '';
+                slide.style.height = '';
+                slide.style.minHeight = '';
+            });
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+
+            // Restore navigation and animations
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.particles').style.display = 'block';
+            document.querySelector('.cubes-container').style.display = 'block';
+            document.querySelector('.dna-container').style.display = 'block';
+            document.querySelector('.progress-bar').style.display = 'block';
+
+            downloadBtn.textContent = '📥 Download PDF';
+            downloadBtn.disabled = false;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
